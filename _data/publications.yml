@@ -1,0 +1,132 @@
+- number: 22
+  year: 2025
+  title: 'PneuNet with V-shaped Hollow Channels: Fully Soft Pneumatic Bending Actuator Capable of Producing High Force'
+  authors: Y. C. Jang, S. Choi
+  journal: Thin-Walled Structures
+  detail: '113782.'
+- number: 21
+  year: 2025
+  title: Topology Optimization of Exo-Glove Poly II for Enhancing Functionality and Wearability
+  authors: S. Choi, K. B. Kim, D. Kwon, B. B. Kang, K. J. Cho
+  journal: Advanced Intelligent Systems
+  detail: '2500411.'
+- number: 20
+  year: 2023
+  title: Analysis of Thin-Walled Beams
+  authors: Y. Y. Kim, G.-W. Jang, S. Choi
+  journal: Springer Nature
+  detail: '257.'
+- number: 19
+  year: 2023
+  title: Higher-Order I-Section Beam Analysis Using Recursive Analysis
+  authors: S. Choi
+  journal: Trans. Korean Soc. Mech. Eng. A
+  detail: 47(9), pp. 701-720.
+- number: 18
+  year: 2023
+  title: Higher-Order Beam Analysis of Multiply-Connected Thin-Walled Box Beam Systems Subjected to In-Plane Loads
+  authors: S. Choi
+  journal: Trans. Korean Soc. Mech. Eng. A
+  detail: 47(5), pp. 427-446.
+- number: 17
+  year: 2023
+  title: Time Efficiency Improvement in Quadruped Walking with Supervised Training Joint Model
+  authors: C. E. Yeoh, M. S. Ahn, S. Choi*, H. Yi*
+  journal: Appl. Sci.
+  detail: 13(4), 2658.
+- number: 16
+  year: 2021
+  title: Higher-order beam bending theory for static, free vibration, and buckling analysis of thin-walled rectangular hollow section beams
+  authors: S. Choi and Y. Y. Kim
+  journal: Comput. Struct.
+  detail: 248, 106494.
+- number: 15
+  year: 2021
+  title: Hierarchical Derivation of Orthogonal Cross-Section Modes for Thin-Walled Beams with Arbitrary Sections
+  authors: J. Kim, S. Choi*, Y. Y. Kim, and G.-W.* Jang
+  journal: Thin-Walled Struct.
+  detail: 161, 107491.
+- number: 14
+  year: 2021
+  title: Higher-Order Vlasov Torsion Theory for Thin-Walled Box Beams
+  authors: S. Choi and Y. Y. Kim
+  journal: Int. J. Mech. Sci.
+  detail: 195, 106231.
+- number: 13
+  year: 2020
+  title: 'Consistent Higher-Order Beam Theory for Thin-Walled Box Beams Using Recursive Analysis: Edge-Bending Deformation Under Doubly Symmetric Loads'
+  authors: S. Choi and Y. Y. Kim
+  journal: Eng. Struct.
+  detail: 206, 110129.
+- number: 12
+  year: 2019
+  title: 'Consistent Higher-Order Beam Theory for Thin-Walled Box Beams Using Recursive Analysis: Membrane Deformation Under Doubly Symmetric Loads'
+  authors: S. Choi and Y. Y. Kim
+  journal: Eng. Struct.
+  detail: 197, 109430.
+- number: 11
+  year: 2019
+  title: Buckling Analysis of Thin-Walled Box Beams Under Arbitrary Loads with General Boundary Conditions Using Higher-Order Beam Theory
+  authors: D.-M. Kim, S. Choi, G.-W. Jang, and Y. Y. Kim
+  journal: J. Mech. Sci. Technol.
+  detail: 33, pp. 2289-2305.
+- number: 10
+  year: 2018
+  title: Higher-Order Beam Theory for Static and Vibration Analysis of Composite Thin-Walled Box Beam
+  authors: D. Shin, S. Choi, G.-W. Jang, and Y. Y. Kim
+  journal: Compos. Struct.
+  detail: 206, pp. 140-154.
+- number: 9
+  year: 2018
+  title: Analysis of Beam-Shell Structures for Concept Modeling Based on Higher-Order Beam Theory
+  authors: G.-W. Jang, N. L. Nguyen, S. Choi, J. Y. Kim, and Y. Y. Kim
+  journal: Comput. Struct.
+  detail: 195, pp. 16-33.
+- number: 8
+  year: 2018
+  title: Effect of the Orientation and Bending Stiffness of Nano Patterned Films on Wrinkling
+  authors: D. Kwon, D.-M. Kim, S. Choi, H. S. Suh, Y. Y. Kim, H. S. Yoon, and K. Char
+  journal: Macromol. Res.
+  detail: 26, pp. 374-379.
+- number: 7
+  year: 2017
+  title: Higher Order Analysis of Thin-Walled Beams with Axially Varying Quadrilateral Cross Sections
+  authors: I. S. Choi, G.-W. Jang, S. Choi, D. Shin, and Y. Y. Kim
+  journal: Comput. Struct.
+  detail: 179, pp. 127-139.
+- number: 6
+  year: 2016
+  title: Exact Matching at a Joint of Multiply-Connected Box Beams Under Out-of-Plane Bending and Torsion
+  authors: S. Choi and Y. Y. Kim
+  journal: Eng. Struct.
+  detail: 124, pp. 96-112.
+- number: 5
+  year: 2016
+  title: Analysis of Two Box Beams-Joint Systems Under In-Plane Bending and Axial Loads by One-Dimensional Higher-Order Beam Theory
+  authors: S. Choi and Y. Y. Kim
+  journal: Int. J. Solids Struct.
+  detail: 90, pp. 69-94.
+- number: 4
+  year: 2016
+  title: Topology Optimization of Thin-Walled Box Beam Structures Based on the Higher-Order Beam Theory
+  authors: D.-M. Kim, S. I. Kim, S. Choi, G.-W. Jang, and Y. Y. Kim
+  journal: Int. J. Numer. Methods Eng.
+  detail: 106(7), pp. 576-590.
+- number: 3
+  year: 2016
+  title: Finite Element Beam Analysis of Tapered Thin-Walled Box Beams
+  authors: D. Shin, S. Choi, G.-W. Jang, and Y. Y. Kim
+  journal: Thin-Walled Struct.
+  detail: 102, pp. 205-214.
+- number: 2
+  year: 2013
+  title: Analysis of Three Thin-Walled Box Beams Connected at a Joint Under Out-of-Plane Bending Loads
+  authors: G.-W. Jang, S. Choi, and Y. Y. Kim
+  journal: J. Eng. Mech.
+  detail: 139(10), pp. 1350-1361.
+- number: 1
+  year: 2012
+  title: Exact Matching Conditions at a Joint of Thin-Walled Box Beams Under Out-of-Plane Bending and Torsion
+  authors: S. Choi, G.-W. Jang, and Y. Y. Kim
+  journal: J. Appl. Mech.-Trans. ASME
+  detail: 79(5), 051018.

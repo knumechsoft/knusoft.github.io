@@ -1,0 +1,4 @@
+# 빌드 결과물과 미리보기 도구의 설치 파일은 저장소에 올리지 않습니다.
+_site/
+.jekyll-cache/
+tools/node_modules/

@@ -1,0 +1,56 @@
+---
+layout: default
+title: Publications
+description: KNU Soft Robotics Lab의 논문 및 저서 목록.
+main_lang: en
+---
+{%- comment -%}
+  논문 목록은 _data/publications.yml 에 있습니다. (편집 화면의 Publications)
+  번호(number)가 큰 것부터 연도별로 묶어 보여 줍니다.
+
+  연구실 구성원인 저자는 강조해서 보여 줍니다. 강조할 표기는 _data/lab_authors.yml 에
+  있습니다. (편집 화면의 "연구실 저자") since 가 있으면 그 연도부터의 논문에서만 강조합니다.
+  이름이 저자 목록의 맨 앞이거나 ", " 또는 "and " 바로 뒤에 올 때만 강조하므로
+  "I. S. Choi" 같은 다른 저자는 건드리지 않습니다.
+{%- endcomment -%}
+{%- assign pubs = site.data.publications | sort: "number" | reverse -%}
+{%- assign pub_years = pubs | group_by: "year" %}
+    <div class="frame page-head">
+      <h1>Publications</h1>
+    </div>
+
+    <div class="frame">
+      {%- for group in pub_years %}
+      <section class="pub-year" aria-labelledby="y{{ group.name }}">
+        <h2 id="y{{ group.name }}">{{ group.name }}</h2>
+        <ol class="pubs" reversed start="{{ group.items.first.number }}">
+          {%- for pub in group.items %}
+          {%- assign pub_year = pub.year | default: 0 | plus: 0 -%}
+          {%- assign authors_html = pub.authors | escape | prepend: "@@" -%}
+          {%- for member in site.data.lab_authors -%}
+            {%- assign since = member.since | default: 0 | plus: 0 -%}
+            {%- if member.name and pub_year >= since -%}
+              {%- assign me = member.name | escape -%}
+              {%- capture marked -%}<span class="self">{{ me }}</span>{%- endcapture -%}
+              {%- capture at_start -%}@@{{ me }}{%- endcapture -%}
+              {%- capture at_start_marked -%}@@{{ marked }}{%- endcapture -%}
+              {%- capture after_comma -%}, {{ me }}{%- endcapture -%}
+              {%- capture after_comma_marked -%}, {{ marked }}{%- endcapture -%}
+              {%- capture after_and -%}and {{ me }}{%- endcapture -%}
+              {%- capture after_and_marked -%}and {{ marked }}{%- endcapture -%}
+              {%- assign authors_html = authors_html | replace: at_start, at_start_marked | replace: after_comma, after_comma_marked | replace: after_and, after_and_marked -%}
+            {%- endif -%}
+          {%- endfor %}
+          <li class="pub" id="pub-{{ pub.number }}" value="{{ pub.number }}">
+            <span class="pub-no" aria-hidden="true">[{{ pub.number }}]</span>
+            <div class="pub-text">
+              <p class="pub-title">{{ pub.title | escape }}</p>
+              <p class="pub-authors">{{ authors_html | remove: "@@" }}</p>
+              <p class="pub-venue">{% if pub.journal %}<cite>{{ pub.journal | escape }}</cite>{% endif %}{% if pub.journal and pub.detail %}, {% endif %}{{ pub.detail | escape }}</p>
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endfor %}
+    </div>

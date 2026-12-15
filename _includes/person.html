@@ -1,0 +1,31 @@
+{%- comment -%}
+  구성원 카드 하나. 사용: {% include person.html person=p %}
+  재학생은 과정·메일·연구 주제, 졸업생은 연구 주제·기간·진로 순으로 보여 줍니다.
+{%- endcomment -%}
+{%- assign p = include.person -%}
+<li class="person">
+  {%- if p.photo %}
+  <img src="{{ p.photo | relative_url }}" alt="{{ p.name | escape }}" loading="lazy" decoding="async">
+  {%- else %}
+  <div class="photo-empty" aria-hidden="true"></div>
+  {%- endif %}
+  <h3>{{ p.name | escape }}</h3>
+  {%- if p.name_en %}
+  <p class="en" translate="no">{{ p.name_en | escape }}</p>
+  {%- endif %}
+  {%- if p.role %}
+  <p class="role">{{ p.role | escape }}</p>
+  {%- endif %}
+  {%- if p.email %}
+  <p><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a></p>
+  {%- endif %}
+  {%- if p.topic %}
+  <p class="topic">{{ p.topic | escape }}</p>
+  {%- endif %}
+  {%- if p.period %}
+  <p class="when">{{ p.period | escape }}</p>
+  {%- endif %}
+  {%- if p.after %}
+  <p class="role">{{ p.after | escape }}</p>
+  {%- endif %}
+</li>

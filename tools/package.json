@@ -1,0 +1,15 @@
+{
+  "name": "knu-srl-site-preview",
+  "private": true,
+  "description": "Local preview for the lab site. GitHub Pages does the real build with Jekyll; this only approximates it.",
+  "type": "module",
+  "scripts": {
+    "build": "node preview.mjs",
+    "serve": "node preview.mjs --serve"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "liquidjs": "^10.21.0",
+    "markdown-it": "^14.1.0"
+  }
+}

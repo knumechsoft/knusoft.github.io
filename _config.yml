@@ -1,0 +1,26 @@
+# KNU Soft Robotics Lab 홈페이지 설정
+# GitHub Pages가 이 저장소를 Jekyll로 자동 빌드합니다. (Settings > Pages > Deploy from a branch)
+
+title: KNU Soft Robotics Lab
+description: 경북대학교 기계공학부 소프트 로봇 연구실. 역학(mechanics) 관점에서 소프트 로봇의 거동을 이해하고, 그를 바탕으로 로봇의 성능을 극대화하는 연구를 수행합니다.
+lang: ko
+
+# url 과 baseurl 은 일부러 적지 않습니다.
+# GitHub Pages가 저장소 주소에 맞춰 자동으로 채우고, 나중에 도메인을 연결하면 그 도메인으로 바뀝니다.
+
+timezone: Asia/Seoul
+future: true          # 오늘 날짜로 올린 소식이 시차 때문에 숨겨지지 않도록
+
+collections:
+  news:
+    output: false     # 소식은 홈 화면 목록에만 표시하고 개별 페이지는 만들지 않음
+
+plugins:
+  - jekyll-sitemap    # sitemap.xml 자동 생성
+
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]   # 본문의 따옴표를 입력한 그대로 둠
+
+exclude:
+  - README.md
+  - tools

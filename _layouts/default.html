@@ -1,0 +1,94 @@
+<!doctype html>
+{%- assign page_title = site.title -%}
+{%- if page.title -%}
+  {%- assign page_title = page.title | append: " | " | append: site.title -%}
+{%- endif -%}
+{%- assign page_desc = page.description | default: site.description -%}
+{%- assign page_address = page.url | replace: "index.html", "" | absolute_url %}
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ page_address }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page_address }}">
+  <meta property="og:image" content="{{ '/assets/img/og-image.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="{{ '/assets/img/favicon-48.png' | relative_url }}" sizes="48x48" type="image/png">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ page_address | jsonify }},
+    "logo": {{ '/assets/img/apple-touch-icon.png' | absolute_url | jsonify }},
+    "email": {{ site.data.people.pi.email | jsonify }},
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "경북대학교",
+      "alternateName": "Kyungpook National University"
+    }
+  }
+  </script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="frame header-row">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logo/lockup-horizontal.svg' | relative_url }}" alt="{{ site.title | escape }}" width="1110" height="219"></a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ '/people.html' | relative_url }}"{% if page.url == "/people.html" %} aria-current="page"{% endif %}>People</a></li>
+          <li><a href="{{ '/research.html' | relative_url }}"{% if page.url == "/research.html" %} aria-current="page"{% endif %}>Research Areas</a></li>
+          <li><a href="{{ '/publications.html' | relative_url }}"{% if page.url == "/publications.html" %} aria-current="page"{% endif %}>Publications</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"{% if page.main_lang %} lang="{{ page.main_lang }}"{% endif %}>
+{{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-grid">
+      <div>
+        <p class="brand"><img src="{{ '/assets/img/logo/lockup-horizontal.svg' | relative_url }}" alt="{{ site.title | escape }}" width="1110" height="219" loading="lazy"></p>
+        <p>경북대학교 기계공학부</p>
+      </div>
+      <address>
+        <span>{{ site.data.people.pi.name | escape }} 교수</span>
+        <span>{{ site.data.people.pi.office | escape }}</span>
+        <a href="mailto:{{ site.data.people.pi.email | escape }}">{{ site.data.people.pi.email | escape }}</a>
+      </address>
+      <nav aria-label="바닥글 메뉴">
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="{{ '/people.html' | relative_url }}">People</a></li>
+          <li><a href="{{ '/research.html' | relative_url }}">Research Areas</a></li>
+          <li><a href="{{ '/publications.html' | relative_url }}">Publications</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

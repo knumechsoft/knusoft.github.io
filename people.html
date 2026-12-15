@@ -1,0 +1,72 @@
+---
+layout: default
+title: People
+description: "KNU Soft Robotics Lab 구성원: 최수민 교수, 대학원생, 학부연구생, 졸업생."
+---
+{%- comment -%} 구성원 정보는 _data/people.yml 에 있습니다. (편집 화면의 People) {%- endcomment -%}
+{%- assign people = site.data.people -%}
+{%- assign pi = people.pi %}
+    <div class="frame page-head">
+      <h1>People</h1>
+    </div>
+
+    <section class="section" aria-labelledby="pi-title">
+      <div class="frame split">
+        <h2 id="pi-title">Principal Investigator</h2>
+        <article class="person pi">
+          {%- if pi.photo %}
+          <img src="{{ pi.photo | relative_url }}" alt="{{ pi.name | escape }} 교수" fetchpriority="high">
+          {%- endif %}
+          <div>
+            <h3>{{ pi.name | escape }}{% if pi.name_en %} <span class="en" translate="no">({{ pi.name_en | escape }})</span>{% endif %}</h3>
+            <dl class="facts">
+              {%- if pi.office %}
+              <dt>Office</dt><dd>{{ pi.office | escape }}</dd>
+              {%- endif %}
+              {%- if pi.email %}
+              <dt>E-mail</dt><dd><a href="mailto:{{ pi.email | escape }}">{{ pi.email | escape }}</a></dd>
+              {%- endif %}
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {%- if people.graduate and people.graduate.size > 0 %}
+    <section class="section" aria-labelledby="grad-title">
+      <div class="frame split">
+        <h2 id="grad-title">Graduate Students</h2>
+        <ul class="people-grid">
+          {%- for p in people.graduate %}
+          {% include person.html person=p %}
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if people.undergraduate and people.undergraduate.size > 0 %}
+    <section class="section" aria-labelledby="undergrad-title">
+      <div class="frame split">
+        <h2 id="undergrad-title">Undergraduate Students</h2>
+        <ul class="people-grid">
+          {%- for p in people.undergraduate %}
+          {% include person.html person=p %}
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if people.alumni and people.alumni.size > 0 %}
+    <section class="section" aria-labelledby="alumni-title">
+      <div class="frame split">
+        <h2 id="alumni-title">Alumni</h2>
+        <ul class="people-grid">
+          {%- for p in people.alumni %}
+          {% include person.html person=p %}
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endif %}

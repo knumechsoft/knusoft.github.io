@@ -1,0 +1,219 @@
+# 관리자 편집 화면(Pages CMS, https://app.pagescms.org) 설정
+# 편집 화면에 어떤 메뉴와 입력 칸이 보일지를 정합니다. 문서: https://pagescms.org/docs/
+
+media:
+  - name: images
+    label: 사진
+    input: assets/img        # 저장소 안에서 사진이 저장되는 폴더
+    output: /assets/img      # 내용 파일에 기록되는 주소
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe             # 한글·공백이 든 파일 이름을 안전한 이름으로 바꿈
+    maxsize: 5MB
+
+settings:
+  content:
+    merge: true              # 편집 화면에 없는 항목이 파일에 있어도 지우지 않음
+
+content:
+  - name: news
+    label: Lab News (소식)
+    type: collection
+    path: _news
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    create:
+      label: 새 소식 쓰기
+    view:
+      fields: [title, date]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        description: 홈 화면에 표시되는 날짜입니다. 최신 날짜가 맨 위에 옵니다.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: facts
+        label: 항목 정리 (선택)
+        description: '"학회: KSME 2025", "장소: 제주"처럼 짧게 정리할 내용이 있을 때만 추가하세요.'
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}: {value}'
+        fields:
+          - name: label
+            label: 이름
+            type: string
+          - name: value
+            label: 내용
+            type: string
+      - name: body
+        label: 본문 (선택)
+        description: 비워 두면 제목만 표시됩니다. 사진은 본문 안에 넣을 수 있습니다.
+        type: rich-text
+        options:
+          path: assets/img/news
+
+  - name: people
+    label: People (구성원)
+    type: file
+    path: _data/people.yml
+    fields:
+      - name: pi
+        label: 교수
+        type: object
+        fields:
+          - { name: name, label: 이름, type: string, required: true }
+          - { name: name_en, label: 영문 이름, type: string }
+          - { name: office, label: 연구실 위치, type: string }
+          - { name: email, label: 이메일, type: string }
+          - name: photo
+            label: 사진
+            type: image
+            options:
+              path: assets/img/people
+      - name: graduate
+        label: 대학원생
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: 이름, type: string, required: true }
+          - { name: name_en, label: 영문 이름, type: string }
+          - { name: role, label: 과정, description: '예: 석사과정, 석박통합과정', type: string }
+          - { name: email, label: 이메일, type: string }
+          - { name: topic, label: 연구 주제, type: string }
+          - name: photo
+            label: 사진
+            description: 세로로 긴 사진(3:4)이 가장 잘 맞습니다.
+            type: image
+            options:
+              path: assets/img/people
+      - name: undergraduate
+        label: 학부연구생
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: 이름, type: string, required: true }
+          - { name: name_en, label: 영문 이름, type: string }
+          - { name: email, label: 이메일, type: string }
+          - { name: topic, label: 연구 주제, type: string }
+          - name: photo
+            label: 사진
+            description: 세로로 긴 사진(3:4)이 가장 잘 맞습니다.
+            type: image
+            options:
+              path: assets/img/people
+      - name: alumni
+        label: 졸업생
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: 이름, type: string, required: true }
+          - { name: name_en, label: 영문 이름, type: string }
+          - { name: topic, label: 연구 주제, type: string }
+          - { name: period, label: 재학 기간, description: '예: 2023.03 - 2025.02', type: string }
+          - { name: after, label: 졸업 후 진로, type: string }
+          - name: photo
+            label: 사진
+            type: image
+            options:
+              path: assets/img/people
+
+  - name: publications
+    label: Publications (논문)
+    type: file
+    path: _data/publications.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: '[{number}] {title}'
+    fields:
+      - name: number
+        label: 번호
+        description: 발표 순서 번호입니다. 새 논문은 가장 큰 번호 다음 숫자를 적으세요. 번호가 큰 논문이 위에 표시됩니다.
+        type: number
+        required: true
+      - name: year
+        label: 연도
+        type: number
+        required: true
+      - { name: title, label: 제목, type: string, required: true }
+      - name: authors
+        label: 저자
+        description: '쉼표로 구분해 적습니다. 예: Y. C. Jang, S. Choi'
+        type: string
+      - { name: journal, label: 학술지·학회·출판사, type: string }
+      - name: detail
+        label: 권·호·쪽 등
+        description: '예: 123(4), 567-578.'
+        type: string
+
+  - name: lab_authors
+    label: 연구실 저자 (논문 강조)
+    type: file
+    path: _data/lab_authors.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+      - name: name
+        label: 저자 표기
+        description: 'Publications에 적힌 표기와 똑같이 적습니다. 예: S. Choi. 여기 적힌 저자는 논문 목록에서 강조됩니다.'
+        type: string
+        required: true
+      - name: since
+        label: 시작 연도 (선택)
+        description: 이 연도부터의 논문에서만 강조합니다. 표기가 같은 다른 사람이 예전 논문에 있을 때만 적으세요.
+        type: number
+
+  - name: photos
+    label: Photos (홈 화면 사진)
+    type: file
+    path: _data/photos.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{caption}'
+    fields:
+      - name: image
+        label: 사진
+        description: 가로 1600픽셀 이하로 줄여서 올리면 화면이 빨리 뜹니다.
+        type: image
+        required: true
+        options:
+          path: assets/img/gallery
+      - { name: caption, label: 사진 설명, type: string }
+      - name: alt
+        label: 대체 글
+        description: 사진을 볼 수 없는 사람에게 읽어 주는 설명입니다. 비우면 사진 설명을 대신 씁니다.
+        type: string
+
+  - name: home
+    label: Home (소개 문구)
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: welcome
+        label: Welcome
+        type: rich-text
+      - name: open_positions
+        label: Open Positions
+        type: rich-text

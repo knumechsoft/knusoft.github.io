@@ -1,0 +1,110 @@
+pi:
+  name: 최수민
+  name_en: Soomin Choi
+  office: 공대 6호관 523호
+  email: schoi@knu.ac.kr
+  photo: /assets/img/people/choi-soomin.jpg
+graduate:
+- name: 권동욱
+  name_en: Dong Uk Kwon
+  role: 박사 과정
+  email: kdu8232@knu.ac.kr
+  topic: Wearable Robot Design & Topology Optimization
+  photo: /assets/img/people/kwon-donguk.jpg
+- name: 천준호
+  name_en: Junho Chun
+  role: 석박사통합과정
+  email: wnsgh5815@knu.ac.kr
+  topic: Soft Mobility & Soft Gripper Design
+  photo: /assets/img/people/chun-junho.jpg
+- name: 이윤희
+  name_en: Yoonhee Lee
+  role: 석사 과정
+  email: lh1508@knu.ac.kr
+  topic: Artificial Muscle Design
+  photo: /assets/img/people/lee-yoonhee.jpg
+- name: 김상윤
+  name_en: Sangyun Kim
+  role: 학석사연계과정
+  email: a4583661@knu.ac.kr
+  topic: Soft Mobility & Soft Gripper Design
+  photo: /assets/img/people/kim-sangyun.jpg
+- name: 이열
+  name_en: Yeol Lee
+  role: 석사 과정
+  email: yeol1187@knu.ac.kr
+  topic: Soft Linear Actuator Design
+  photo: /assets/img/people/lee-yeol.jpg
+undergraduate:
+- name: 김기범
+  name_en: Ki Beom Kim
+  email: rlarlqja2909@naver.com
+  topic: Soft Mobility/Robotic Arm Design & Control
+  photo: /assets/img/people/kim-kibeom.jpg
+- name: 최민식
+  name_en: Minsik Choi
+  email: minsikenya@naver.com
+  topic: Soft Gripper & Hand Design
+  photo: /assets/img/people/choi-minsik.jpg
+- name: 전은수
+  name_en: Eunsu Jeon
+  email: wjsdmstn0927@knu.ac.kr
+  topic: Soft Gripper/Wearable Robot Design
+  photo: /assets/img/people/jeon-eunsu.jpg
+- name: 송민규
+  name_en: Min Gyu Song
+  email: songmg144@gmail.com
+  topic: Learning-Based Robotic Arm Control
+  photo: /assets/img/people/song-mingyu.jpg
+- name: 강경인
+  name_en: Kyung In Kang
+  email: max4401@knu.ac.kr
+  topic: Soft Gripper Design/Control
+  photo: /assets/img/people/kang-kyungin.jpg
+- name: 정한결
+  name_en: Hangyeol Jeong
+  email: asever1852@gmail.com
+  topic: Soft Mobility Control
+  photo: /assets/img/people/jeong-hangyeol.jpg
+- name: 조희도
+  name_en: Heedo Jo
+  email: joheedo4@gmail.com
+  topic: Learning-Based Robotic Arm Control
+  photo: /assets/img/people/jo-heedo.jpg
+alumni:
+- name: 장예찬
+  name_en: Ye-Chan Jang
+  topic: Soft Gripper Design
+  period: 22/07–25/02
+  after: 서울대학교 박사 진학
+  photo: /assets/img/people/jang-yechan.jpg
+- name: 김동연
+  name_en: Dongyeon Kim
+  topic: Finite Element Analysis
+  period: 24/01–25/02
+  after: 한화 에어로스페이스
+  photo: /assets/img/people/kim-dongyeon.jpg
+- name: 윤성엽
+  name_en: Seong Yeob Yun
+  topic: Soft Sensor/Actuator Design
+  period: 24/01–25/02
+  after: 현대자동차 남양연구소
+  photo: /assets/img/people/yun-seongyeob.jpg
+- name: 김창현
+  name_en: Changhyun Kim
+  topic: Soft Origami Structure Design
+  period: 23/07–26/02
+  after: POSTECH 석사 진학
+  photo: /assets/img/people/kim-changhyun.jpg
+- name: 김장원
+  name_en: Jangwon Kim
+  topic: Wearable Robot Design
+  period: 25/01–26/02
+  after: POSCO
+  photo: /assets/img/people/kim-jangwon.jpg
+- name: 민규리
+  name_en: Gyuri Min
+  topic: Wearable Robot Design
+  period: 25/01–26/02
+  after: POSTECH 석사 진학
+  photo: /assets/img/people/min-gyuri.jpg

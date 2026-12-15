@@ -1,0 +1,103 @@
+---
+layout: default
+---
+{%- comment -%}
+  홈 화면. 내용은 아래 파일에서 가져옵니다. (편집 화면에서 고치면 이 파일들이 바뀝니다)
+    Welcome, Open Positions 문구  _data/home.yml
+    Photos                        _data/photos.yml
+    Lab News                      _news/ 폴더의 파일 하나가 소식 하나
+{%- endcomment -%}
+{%- capture src_prefix -%}src="{{ site.baseurl }}/{%- endcapture %}
+    <section class="hero" data-beam-host>
+      <div class="frame hero-grid">
+        <div class="hero-text">
+          <h1 translate="no">{{ site.title | escape }}</h1>
+          <p class="affil">경북대학교 기계공학부</p>
+          <h2>Welcome</h2>
+          <div class="prose">
+            {{ site.data.home.welcome | markdownify }}
+          </div>
+        </div>
+
+        <figure class="beam">
+          <canvas data-beam role="img" aria-label="한쪽 끝이 고정된 소프트 빔이 크게 굽은 모습을 유한요소 메쉬로 그린 그림. 굽은 안쪽은 압축, 바깥쪽은 인장을 나타내는 색으로 칠해져 있다."></canvas>
+          <p class="legend" aria-hidden="true">압축 <span class="legend-bar"></span> 인장</p>
+        </figure>
+      </div>
+    </section>
+
+    {%- if site.data.photos and site.data.photos.size > 0 %}
+    <section class="section" aria-labelledby="photos-title">
+      <div class="frame photos-head">
+        <h2 id="photos-title">Photos</h2>
+        <div class="strip-nav">
+          <button class="icon-btn" type="button" data-strip-prev aria-label="이전 사진">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-strip-next aria-label="다음 사진">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <ul class="strip" data-strip tabindex="0" aria-label="연구실 사진. 좌우로 넘겨 볼 수 있습니다.">
+        {%- for photo in site.data.photos %}
+        <li>
+          <figure>
+            <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: photo.caption | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
+            <figcaption>{{ photo.caption | escape }}</figcaption>
+          </figure>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <section class="section" id="open-positions" aria-labelledby="positions-title">
+      <div class="frame split">
+        <h2 id="positions-title">Open Positions</h2>
+        <div class="prose">
+          {{ site.data.home.open_positions | markdownify | replace: 'src="/', src_prefix }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="frame split">
+        <h2 id="news-title">Lab News</h2>
+
+        <div class="news">
+          {%- assign news_by_year = site.news | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+          {%- for year in news_by_year %}
+          <section class="news-year" aria-labelledby="news-{{ year.name }}">
+            <h3 id="news-{{ year.name }}">{{ year.name }}</h3>
+            <ul class="news-list">
+              {%- for item in year.items %}
+              {%- assign body = item.content | markdownify | strip %}
+              {%- assign fact_count = item.facts | size %}
+              <li>
+                {%- if body == "" and fact_count == 0 %}
+                <div class="news-row"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><span class="news-title">{{ item.title | escape }}</span></div>
+                {%- else %}
+                <details>
+                  <summary><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><span class="news-title">{{ item.title | escape }}</span><span class="chev" aria-hidden="true"></span></summary>
+                  <div class="news-body">
+                    {%- if fact_count > 0 %}
+                    <dl class="facts">
+                      {%- for fact in item.facts %}
+                      <dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd>
+                      {%- endfor %}
+                    </dl>
+                    {%- endif %}
+                    {{ body | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: 'src="/', src_prefix }}
+                  </div>
+                </details>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ul>
+          </section>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
