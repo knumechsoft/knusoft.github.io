@@ -35,12 +35,6 @@ graduate:
     email: yeol1187@knu.ac.kr
     topic: Soft Linear Actuator Design
     photo: /assets/img/people/lee-yeol.jpg
-  - name: test
-    name_en: test1
-    role: te
-    email: ss
-    topic: ssss
-    photo: /assets/img/people/1.png
 undergraduate:
   - name: 김기범
     name_en: Ki Beom Kim
