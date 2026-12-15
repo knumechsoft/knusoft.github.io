@@ -192,9 +192,10 @@ a:hover {
   display: block;
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius);
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: color 0.15s, background-color 0.15s;
 }
@@ -233,15 +234,22 @@ a:hover {
 
 /* ---------- hero (home) ---------- */
 
+/* The first screen has to say what the lab is and what it has been doing lately, so the
+   hero is kept short enough for the latest news to show without scrolling. */
 .hero {
-  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  align-items: start;
+}
+
+.hero-side {
+  display: grid;
+  gap: 3rem;
 }
 
 .hero-text {
@@ -276,44 +284,39 @@ a:hover {
 
 .beam {
   display: grid;
-  gap: 0.75rem;
 }
 
 .beam canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 0.92;
+  /* The clamp sits about two thirds of the way down (site.js), so most of the canvas is
+     room for the upward bend. site.js limits the bend, up and down, to what fits inside
+     the canvas. */
+  aspect-ratio: 1 / 0.5;
   touch-action: pan-y;
 }
 
-/* Narrow screens have no hover to bend the beam far, so the figure can be shorter.
-   site.js limits the bend to whatever fits the canvas height. */
 @media (max-width: 56rem) {
-  /* single-column hero: the figure sits under the text, so keep it from filling the screen */
+  /* single-column hero: the news comes right after the text, the figure last,
+     and the figure is kept from filling the screen */
+  .latest {
+    order: -1;
+  }
+
   .beam {
     max-width: 30rem;
   }
+}
+
+/* short laptop screens: shrink the figure so the latest news still fits the first screen */
+@media (min-width: 56.01rem) and (max-height: 43rem) {
+  .hero {
+    padding-top: 1.75rem;
+  }
 
   .beam canvas {
-    aspect-ratio: 1 / 0.68;
+    aspect-ratio: 1 / 0.42;
   }
-}
-
-/* colour key under the beam: blue = compression, red = tension */
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--muted);
-  font-size: var(--step--1);
-  line-height: 1.6;
-}
-
-.legend-bar {
-  flex: 0 1 9rem;
-  height: 0.5rem;
-  border-radius: 99px;
-  background: linear-gradient(90deg, rgb(var(--strain-cool)), rgb(var(--strain-neutral)), rgb(var(--strain-warm)));
 }
 
 /* ---------- sections ---------- */
@@ -427,7 +430,80 @@ a:hover {
   line-height: 1.5;
 }
 
+/* ---------- latest news (first screen of the home page) ---------- */
+
+.latest {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.latest-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero .latest h2 {
+  margin-top: 0;
+}
+
+.latest-more {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.latest-more:hover {
+  text-decoration: underline;
+}
+
+.latest-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.latest-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.latest-list a {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.latest-list time {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.latest-list span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.latest-list a:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- lab news ---------- */
+
+/* the item reached from a Latest News link */
+.news-list > li:target {
+  background: color-mix(in srgb, var(--blue) 6%, transparent);
+}
 
 .news {
   display: grid;
@@ -458,7 +534,8 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
-.news-list li {
+/* only the news items themselves, not bullet lists inside a news text */
+.news-list > li {
   border-bottom: 1px solid var(--line);
 }
 

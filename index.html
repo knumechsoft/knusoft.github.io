@@ -6,8 +6,10 @@ layout: default
     Welcome, Open Positions 문구  _data/home.yml
     Photos                        _data/photos.yml
     Lab News                      _news/ 폴더의 파일 하나가 소식 하나
+    Latest News (첫 화면)         Lab News 중 최신 3건이 자동으로 나옵니다. 누르면 아래 Lab News의 그 소식으로 갑니다.
 {%- endcomment -%}
 {%- capture src_prefix -%}src="{{ site.baseurl }}/{%- endcapture %}
+{%- assign latest_news = site.news | reverse %}
     <section class="hero" data-beam-host>
       <div class="frame hero-grid">
         <div class="hero-text">
@@ -19,10 +21,25 @@ layout: default
           </div>
         </div>
 
-        <figure class="beam">
-          <canvas data-beam role="img" aria-label="한쪽 끝이 고정된 소프트 빔이 크게 굽은 모습을 유한요소 메쉬로 그린 그림. 굽은 안쪽은 압축, 바깥쪽은 인장을 나타내는 색으로 칠해져 있다."></canvas>
-          <p class="legend" aria-hidden="true">압축 <span class="legend-bar"></span> 인장</p>
-        </figure>
+        <div class="hero-side">
+          <figure class="beam">
+            <canvas data-beam role="img" aria-label="한쪽 끝이 고정된 소프트 빔이 크게 굽은 모습을 유한요소 메쉬로 그린 그림. 굽은 안쪽은 압축, 바깥쪽은 인장을 나타내는 색으로 칠해져 있다."></canvas>          </figure>
+
+          {%- if latest_news.size > 0 %}
+          <section class="latest" aria-labelledby="latest-title">
+            <div class="latest-head">
+              <h2 id="latest-title">Latest News</h2>
+              <a class="latest-more" href="#news">전체 보기 <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="latest-list">
+              {%- for item in latest_news limit: 3 %}
+              {%- assign item_id = item.relative_path | split: "/" | last | split: "." | first | prepend: "news-" %}
+              <li><a href="#{{ item_id }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><span>{{ item.title | escape }}</span></a></li>
+              {%- endfor %}
+            </ul>
+          </section>
+          {%- endif %}
+        </div>
       </div>
     </section>
 
@@ -75,7 +92,8 @@ layout: default
               {%- for item in year.items %}
               {%- assign body = item.content | markdownify | strip %}
               {%- assign fact_count = item.facts | size %}
-              <li>
+              {%- assign item_id = item.relative_path | split: "/" | last | split: "." | first | prepend: "news-" %}
+              <li id="{{ item_id }}">
                 {%- if body == "" and fact_count == 0 %}
                 <div class="news-row"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><span class="news-title">{{ item.title | escape }}</span></div>
                 {%- else %}

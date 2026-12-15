@@ -77,7 +77,7 @@ function loadSite() {
         if (!parsed) continue;
         const fromName = /^(\d{4}-\d{1,2}-\d{1,2})-/.exec(file);
         const date = toLocalDate(parsed.data.date) || toLocalDate(fromName && fromName[1]) || site.time;
-        docs.push({ ...parsed.data, date, content: parsed.body, path: `_${name}/${file}` });
+        docs.push({ ...parsed.data, date, content: parsed.body, path: `_${name}/${file}`, relative_path: `_${name}/${file}` });
       }
     }
     // Jekyll과 같은 순서: 날짜, 그다음 파일 경로

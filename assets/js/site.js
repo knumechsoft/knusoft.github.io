@@ -36,6 +36,26 @@
   update();
 })();
 
+/* A link to one news item (the Latest News list on the first screen, or a shared address
+   ending in #news-...) opens that item so its text and photos show on arrival. */
+(function newsLinks() {
+  function reveal(hash) {
+    var id = '';
+    try { id = decodeURIComponent(String(hash || '').replace(/^#/, '')); } catch (e) { return; }
+    if (id.indexOf('news-') !== 0) return;
+    var item = document.getElementById(id);
+    var details = item && item.querySelector('details');
+    if (details) details.open = true;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var link = ev.target.closest ? ev.target.closest('a[href^="#news-"]') : null;
+    if (link) reveal(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { reveal(location.hash); });
+  reveal(location.hash);
+})();
+
 /* A cantilevered soft beam drawn as a finite-element mesh.
    The beam bends with constant curvature toward the pointer; each element is
    colored by its bending strain, eps = -kappa * y (blue: compression, red: tension). */
@@ -51,10 +71,12 @@
   var NX = 28;          // elements along the length
   var NY = 4;           // elements across the thickness
   var MAX = 1.6;        // largest total bend angle kappa * L, in radians
-  var REST = -0.85;     // resting pose: bent upward
+  var REST = -0.85;     // resting pose: bent upward (negative angles bend up)
+  var CLAMP_Y = 0.66;   // the clamp sits this far down the canvas, leaving most room above
 
   var W = 0, H = 0, L = 0, T = 0, bx = 0, by = 0;
-  var limit = MAX;      // largest bend that still fits the canvas height
+  var limitUp = MAX;    // largest upward bend that still fits above the clamp
+  var limitDown = MAX;  // largest downward bend that still fits below it
   var rest = REST;
   var hovering = false;
   var rect = null;
@@ -172,6 +194,16 @@
     ctx.stroke();
   }
 
+  // largest bend angle whose tip excursion stays within `room` pixels of the clamp
+  function fit(room) {
+    var a = MAX;
+    while (a > 0.2 &&
+        (L / a) * (1 - Math.cos(a)) + (T / 2) * Math.abs(Math.cos(a)) > room - 4) {
+      a -= 0.05;
+    }
+    return a;
+  }
+
   function resize() {
     rect = canvas.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -183,17 +215,14 @@
     L = W * 0.62;
     T = W * 0.09;
     bx = W * 0.15;
-    by = H * 0.5;
+    by = H * CLAMP_Y;
 
-    // Keep the tip inside the canvas: lower the bend limit until its excursion fits.
-    limit = MAX;
-    while (limit > 0.3 &&
-        (L / limit) * (1 - Math.cos(limit)) + (T / 2) * Math.abs(Math.cos(limit)) > H / 2 - 4) {
-      limit -= 0.05;
-    }
-    rest = -Math.min(-REST, limit);
+    // Keep the tip inside the canvas in both directions.
+    limitUp = fit(by);
+    limitDown = fit(H - by);
+    rest = -Math.min(-REST, limitUp);
     if (hovering) {
-      target = Math.max(-limit, Math.min(limit, target));
+      target = Math.max(-limitUp, Math.min(limitDown, target));
     } else {
       target = rest;
     }
@@ -222,7 +251,7 @@
 
   function aim(angle) {
     if (reduce.matches) return;
-    target = Math.max(-limit, Math.min(limit, angle));
+    target = Math.max(-limitUp, Math.min(limitDown, angle));
     if (!raf) {
       last = performance.now();
       raf = requestAnimationFrame(tick);
